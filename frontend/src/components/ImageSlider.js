@@ -1,4 +1,6 @@
-import { useState } from "react";
+//
+
+import { useState, useEffect } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 function ImageSlider() {
@@ -12,17 +14,46 @@ function ImageSlider() {
 
   const [index, setIndex] = useState(0);
 
+  // AUTO SLIDE EVERY 3 SECONDS
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % images.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [images.length]);
+
   const prevSlide = () => setIndex((index - 1 + images.length) % images.length);
+
   const nextSlide = () => setIndex((index + 1) % images.length);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
-      {/* IMAGE AS BACKGROUND */}
+    <div className="relative w-full h-[500px] overflow-hidden">
+      {/* SLIDER IMAGE */}
+      <img
+        src={images[index]?.default || images[index]}
+        alt="slide"
+        className="absolute w-full h-full object-cover transition-all duration-700"
+      />
       <img
         src={images[index].default || images[index]}
         alt="slide"
-        className="absolute w-full h-[500px] object-cover"
+        className="absolute w-full h-full object-cover"
       />
+
+      {/*  TEXT ON TOP OF IMAGE */}
+
+      <div className="absolute left-14 top-1/3 transform -translate-y-1/2  font-sans text-gray-100">
+        <h1 className="text-4xl md:text-6xl font-bold drop-shadow-lg ">
+          Welcome to Alluring Auras
+        </h1>
+        <p className="text-xl md:text-2xl mt-3 drop-shadow-lg">
+          Beauty • Wellness • Elegance
+        </p>
+        <button className="mt-4 px-3 py-2 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-lg text-base hover:orange-500 shadow-lg border border-orange-200">
+          Discover Services
+        </button>
+      </div>
 
       {/* LEFT BUTTON */}
       <button
@@ -40,7 +71,7 @@ function ImageSlider() {
         <FaChevronRight size={28} />
       </button>
 
-      {/* OPTIONAL: overlay to darken the background */}
+      {/* DARK OVERLAY */}
       <div className="absolute w-full h-full bg-black/20"></div>
     </div>
   );

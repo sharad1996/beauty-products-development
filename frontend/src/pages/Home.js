@@ -1,15 +1,49 @@
-import logo from "../assets/perfum.jpg";
+import React, { useRef } from "react";
+import About from "../components/About";
+import Contact from "../components/Contact";
+import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
 import ImageSlider from "../components/ImageSlider";
 
 function Home() {
-  return (
-    <div className="text-black">
-      <h1 className="text-4xl text-center font-semibold text-orange-300 hover:text-orange-400 cursor-pointer py-4 font-serif">
-        BUY NOW, PAY LATER
-      </h1>
+  const aboutRef = useRef(null);
+  const contactRef = useRef(null);
+  const footerRef = useRef(null);
 
+  const scrollToAbout = () =>
+    aboutRef.current?.scrollIntoView({ behavior: "smooth" });
+  const scrollToContact = () =>
+    contactRef.current?.scrollIntoView({ behavior: "smooth" });
+  const scrollToFooter = () =>
+    footerRef.current?.scrollIntoView({ behavior: "smooth" });
+
+  return (
+    <>
+      {/* PASS SCROLL FUNCTIONS TO NAVBAR */}
+      <Navbar
+        scrollToAbout={scrollToAbout}
+        scrollToContact={scrollToContact}
+        scrollToFooter={scrollToFooter}
+      />
+
+      {/* IMAGE SLIDER Home page*/}
       <ImageSlider />
-    </div>
+
+      {/* ABOUT SECTION */}
+      <div ref={aboutRef}>
+        <About />
+      </div>
+
+      {/* CONTACT SECTION */}
+      <div ref={contactRef}>
+        <Contact />
+      </div>
+
+      {/* FOOTER */}
+      <div ref={footerRef}>
+        <Footer />
+      </div>
+    </>
   );
 }
 
