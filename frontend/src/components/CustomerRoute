@@ -1,0 +1,16 @@
+import { useSelector } from "react-redux";
+import { Navigate, Outlet } from "react-router-dom";
+
+function CustomerRoute() {
+  const { user } = useSelector((state) => state.user);
+
+  // If no user → redirect to login
+  if (!user) return <Navigate to="/login" />;
+
+  // If user role is NOT customer → Unauthorized
+  if (user.role !== "customer") return <Navigate to="/unauthorized" />;
+
+  return <Outlet />; // allow the route to render
+}
+
+export default CustomerRoute;

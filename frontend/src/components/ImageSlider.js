@@ -8,6 +8,7 @@ function ImageSlider() {
     require("../assets/perfum2.jpg"),
     require("../assets/photo-1594035910387-fea47794261f.avif"),
     require("../assets/photo-1619607146034-5a05296c8f9a.avif"),
+    require("../assets/Banner1.jpg"),
   ];
 
   const [index, setIndex] = useState(0);
@@ -27,17 +28,17 @@ function ImageSlider() {
       {/* LEFT BUTTON */}
       <button
         onClick={prevSlide}
-        className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/50 text-white p-3 rounded-full z-10"
+        className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/50 text-white p-3 rounded-full z-10 opacity-50"
       >
-        <FaChevronLeft size={28} />
+        <FaChevronLeft size={26} />
       </button>
 
       {/* RIGHT BUTTON */}
       <button
         onClick={nextSlide}
-        className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/50 text-white p-3 rounded-full z-10"
+        className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/50 text-white p-3 rounded-full z-10 opacity-50"
       >
-        <FaChevronRight size={28} />
+        <FaChevronRight size={26} />
       </button>
 
       {/* OPTIONAL: overlay to darken the background */}

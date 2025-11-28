@@ -11,7 +11,9 @@ import Navbar from "./components/Navbar";
 import AdminDashboard from "./pages/AdminDashboard";
 import CustomerDashboard from "./pages/CustomerDashboard";
 import { Route, Routes } from "react-router-dom";
-import { ProtectedRoute } from "./components/protectedRoutes";
+import ProtectedRoute from "./components/protectedRoutes";
+import CustomerRoute from "./components/CustomerRoute";
+import AdminRoute from "./components/AdminRoute";
 
 function App() {
   return (
@@ -32,9 +34,10 @@ function App() {
           <Route
             path="/admin"
             element={
-              <ProtectedRoute role="admin">
-                {" "}
-                <AdminDashboard />
+              <ProtectedRoute>
+                <AdminRoute>
+                  <AdminDashboard />
+                </AdminRoute>
               </ProtectedRoute>
             }
           />
@@ -42,11 +45,14 @@ function App() {
           <Route
             path="/customer"
             element={
-              <ProtectedRoute role="customer">
-                <CustomerDashboard />
+              <ProtectedRoute>
+                <CustomerRoute>
+                  <CustomerDashboard />
+                </CustomerRoute>
               </ProtectedRoute>
             }
           />
+          {/* unAuthorized user */}
         </Routes>
       </div>
     </div>
